@@ -1,23 +1,41 @@
+
 public class Circle extends Shape implements Movable, Adjustable {
     private double radius;
-    public Circle(String name, double radius) {
-        super(name);
+    private double x;
+    private double y;
+
+    public Circle(double radius, String color, double x, double y) {
+        super(color);
         this.radius = radius;
+        this.x = x;
+        this.y = y;
     }
 
     @Override
-    public void draw() {
-        System.out.println("Drawing a circle with radius " + radius);
+    public double getArea() {
+        return Math.PI * radius * radius;
     }
 
     @Override
-    public void move() {
-        System.out.println(name + " moved to new position.");
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
     }
 
+    // Overriding من واجهة Movable
+    @Override
+    public void move(double dx, double dy) {
+        x += dx;
+        y += dy;
+    }
+
+    // Overriding من واجهة Adjustable
     @Override
     public void resize(double factor) {
         radius *= factor;
-        System.out.println(name + " resized to new radius: " + radius);
+    }
+
+    @Override
+    public String toString() {
+        return "Circle [color=" + color + ", radius=" + radius + ", center=(" + x + ", " + y + ")]";
     }
 }
