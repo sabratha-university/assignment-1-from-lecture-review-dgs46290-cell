@@ -1,24 +1,42 @@
-# java-oop-assignment1
-“Java OOP assignment starter project  and UML practice.”
+        +------------------+
+        |     Shape        | <<abstract>>
+        +------------------+
+        | - color:String   |
+        +------------------+
+        | + getArea():double
+        | + getPerimeter():double
+        | + getColor():String
+        +------------------+
 
-## 🎯 Objective
-Practice key OOP concepts in Java by:
-- Calculating distance between locations.
-- Drawing UML diagrams for class hierarchies.
+                ▲
+                │ (inherits)
+                │
+        +------------------+
+        |     Circle       |
+        +------------------+
+        | - radius:double  |
+        | - x:double       |
+        | - y:double       |
+        +------------------+
+        | + getArea()      |
+        | + getPerimeter() |
+        | + move()         |
+        | + resize()       |
+        +------------------+
+           ▲           ▲
+           │implements │implements
+           │           │
+   +-------------+   +---------------+
+   |  Movable    |   |  Adjustable   |
+   +-------------+   +---------------+
+   | +move(dx,dy)|   | +resize(f)    |
+   +-------------+   +---------------+
+### الفرق بين Overloading و Overriding
 
----
+**Overloading (تعدد الأشكال):**
+هو عندما نستخدم نفس اسم الدالة لكن بعدد أو نوع مختلف من المعاملات (parameters) في نفس الكلاس.
 
-## 🧮 Part 1 – Location Distance
-Edit the `Main.java` file and:
-1. Replace `myLocation` coordinates with **your current location**.
-2. Run the code to calculate distance to **IT College.
-3. Identify where **overloading** and **overriding** occur in the code and explain the difference below.
-
-**Answer:**
-> _Write your explanation here..._
-
----
-
-## 🎨 Part 2 – UML Diagram
-Draw the UML diagram using drwa.io or lucidchart for the Shape example (Shape → Circle → Movable, Adjustable.)  
-
+**مثال من الكود:**
+```java
+public double distance(SimpleLocation other)
+public double distance(double lat, double lon)
